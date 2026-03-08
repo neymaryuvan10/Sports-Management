@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dope Sports</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f0f4ff;
+}
+
+/* HEADER */
+
+header{
+background:#1e3a8a;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+/* NAV */
+
+nav{
+background:#1e3a8a;
+text-align:center;
+padding:12px;
+}
+
+nav a{
+color:white;
+margin:15px;
+font-weight:bold;
+text-decoration:none;
+cursor:pointer;
+}
+
+nav a:hover{
+color:#ffd700;
+}
+
+/* BANNER */
+
+.banner{
+background:url("https://images.unsplash.com/photo-1517649763962-0c623066013b");
+height:250px;
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:32px;
+font-weight:bold;
+}
+
+/* SECTIONS */
+
+section{
+display:none;
+padding:30px;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+/* SPORTS GRID */
+
+.sports{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+/* CARD */
+
+.card{
+background:white;
+width:220px;
+margin:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+overflow:hidden;
+}
+
+.card img{
+width:100%;
+height:140px;
+}
+
+.card h3{
+margin:10px;
+}
+
+button{
+background:#1e3a8a;
+color:white;
+padding:8px 12px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-bottom:10px;
+}
+
+/* INFO BOX */
+
+#sportInfo{
+background:white;
+padding:20px;
+margin-top:30px;
+width:70%;
+margin-left:auto;
+margin-right:auto;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+display:none;
+}
+
+/* FORM */
+
+form{
+background:white;
+width:320px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+background:white;
+margin:10px auto;
+padding:10px;
+width:320px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* TABLE */
+
+table{
+margin:auto;
+border-collapse:collapse;
+width:80%;
+}
+
+table,th,td{
+border:1px solid #ccc;
+}
+
+th,td{
+padding:10px;
+background:white;
+}
+
+/* FOOTER */
+
+footer{
+background:#1e3a8a;
+color:white;
+text-align:center;
+padding:12px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DOPE SPORTS</h1>
+<p>Professional Sports Management Platform</p>
+</header>
+
+<nav>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('sports')">Sports</a>
+<a onclick="showPage('register')">Register</a>
+<a onclick="showPage('teams')">Teams</a>
+<a onclick="showPage('tournaments')">Tournaments</a>
+</nav>
+
+<div class="banner">
+Train • Play • Achieve
+</div>
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+<h2>Welcome to Dope Sports</h2>
+
+<p>
+Dope Sports helps athletes register, create teams, and participate in tournaments across multiple sports.
+</p>
+
+</section>
+
+<!-- SPORTS -->
+
+<section id="sports">
+
+<h2>Available Sports</h2>
+
+<div class="sports"></div>
+
+<div id="sportInfo"></div>
+
+<h3 style="margin-top:30px;">Admin: Add Sport</h3>
+<form id="addSportForm" style="width:320px;margin:auto;padding:12px;"> 
+	<input type="text" id="sportName" placeholder="Sport Name" required>
+	<input type="text" id="sportDesc" placeholder="Short Description">
+
+	<div style="text-align:left;margin-bottom:8px;">
+		<label><input type="radio" name="imageChoice" value="existing" checked> Choose existing upload</label>
+		<label style="margin-left:10px;"><input type="radio" name="imageChoice" value="upload"> Upload new file</label>
+	</div>
+
+	<select id="existingUploads" style="width:100%;padding:10px;margin:6px 0;border-radius:5px;border:1px solid #ccc;"></select>
+	<input type="file" id="sportImage" accept="image/*" style="display:none;">
+
+	<button type="submit">Add Sport</button>
+	<p id="addSportMsg" style="font-size:12px;color:green"></p>
+</form>
+
+
+</section>
+
+<!-- REGISTER -->
+
+<section id="register">
+
+<h2>Player Registration</h2>
+
+<form onsubmit="addPlayer(event)">
+
+<input type="text" id="name" placeholder="Enter Name" required>
+
+<input type="email" placeholder="Enter Email" required>
+
+<select id="sport">
+<option>Football</option>
+<option>Cricket</option>
+<option>Basketball</option>
+<option>Tennis</option>
+<option>Badminton</option>
+<option>Volleyball</option>
+</select>
+
+<button type="submit">Register</button>
+
+</form>
+
+<h3>Registered Players</h3>
+
+<ul id="players"></ul>
+
+</section>
+
+<!-- TEAM -->
+
+<section id="teams">
+
+<h2>Create Team</h2>
+
+<form onsubmit="addTeam(event)">
+
+<input type="text" id="teamname" placeholder="Enter Team Name" required>
+
+<input type="text" id="captain" placeholder="Captain Name" required>
+
+<button type="submit">Create Team</button>
+
+</form>
+
+<ul id="teamList"></ul>
+
+</section>
+
+<!-- TOURNAMENT -->
+
+<section id="tournaments">
+
+<h2>Upcoming Tournaments</h2>
+
+<table>
+
+<tr>
+<th>Tournament</th>
+<th>Sport</th>
+<th>Date</th>
+</tr>
+
+<tr>
+<td>Champions Cup</td>
+<td>Football</td>
+<td>15 July 2026</td>
+</tr>
+
+<tr>
+<td>Premier League</td>
+<td>Cricket</td>
+<td>10 August 2026</td>
+</tr>
+
+<tr>
+<td>Hoop Masters</td>
+<td>Basketball</td>
+<td>5 September 2026</td>
+</tr>
+
+</table>
+
+</section>
+
+<footer>
+<p>© 2026 Dope Sports</p>
+</footer>
+
+
+<script>
+
+const API_BASE = window.location.origin + '/api';
+
+// simple helper to POST logs of user actions
+async function logAction(type, action, metadata = {}){
+	try{
+		await fetch(API_BASE + '/log', {
+			method: 'POST',
+			headers: {'Content-Type':'application/json'},
+			body: JSON.stringify({type, action, metadata})
+		});
+	}catch(e){
+		console.warn('Log failed', e);
+	}
+}
+
+// navigation: show section and log
+function showPage(page){
+	let sections=document.querySelectorAll('section');
+	sections.forEach(sec=>sec.classList.remove('active'));
+	document.getElementById(page).classList.add('active');
+	logAction('navigation','showPage',{page});
+}
+
+// fetch sports from backend and render cards
+async function loadSports(){
+	const res = await fetch(API_BASE + '/sports');
+	const sports = await res.json();
+	const container = document.querySelector('.sports');
+	container.innerHTML = '';
+	sports.forEach(s => {
+		const card = document.createElement('div');
+		card.className = 'card';
+		card.innerHTML = `
+			<img src="${s.image_url}">
+			<h3>${s.name}</h3>
+			<button data-sport-id="${s.id}">View Info</button>
+		`;
+		container.appendChild(card);
+	});
+}
+
+// show sport info
+async function showSportById(id){
+	const res = await fetch(API_BASE + '/sports/' + id);
+	const s = await res.json();
+	const info = document.getElementById('sportInfo');
+	info.innerHTML = `<h3>${s.name.toUpperCase()}</h3><p>${s.description}</p>`;
+	info.style.display='block';
+	logAction('sport','view',{sport_id:id, sport_name:s.name});
+}
+
+// get players list
+async function loadPlayers(){
+	const res = await fetch(API_BASE + '/players');
+	const players = await res.json();
+	const ul = document.getElementById('players');
+	ul.innerHTML='';
+	players.forEach(p=>{
+		const li = document.createElement('li');
+		li.textContent = `${p.name} registered for ${p.sport}`;
+		ul.appendChild(li);
+	});
+}
+
+// get teams list
+async function loadTeams(){
+	const res = await fetch(API_BASE + '/teams');
+	const teams = await res.json();
+	const ul = document.getElementById('teamList');
+	ul.innerHTML='';
+	teams.forEach(t=>{
+		const li = document.createElement('li');
+		li.textContent = `Team: ${t.teamname} | Captain: ${t.captain}`;
+		ul.appendChild(li);
+	});
+}
+
+// register player
+async function addPlayer(event){
+	event.preventDefault();
+	const name = document.getElementById('name').value;
+	const sport = document.getElementById('sport').value;
+	await fetch(API_BASE + '/register', {
+		method:'POST', headers:{'Content-Type':'application/json'},
+		body: JSON.stringify({name, email: document.querySelector('input[type=email]').value, sport})
+	});
+	event.target.reset();
+	await loadPlayers();
+	logAction('form','register',{name,sport});
+}
+
+// create team
+async function addTeam(event){
+	event.preventDefault();
+	const teamname = document.getElementById('teamname').value;
+	const captain = document.getElementById('captain').value;
+	await fetch(API_BASE + '/teams', {
+		method:'POST', headers:{'Content-Type':'application/json'},
+		body: JSON.stringify({teamname, captain})
+	});
+	event.target.reset();
+	await loadTeams();
+	logAction('form','create_team',{teamname,captain});
+}
+
+// delegate click events from sport cards
+document.addEventListener('click', function(e){
+	if(e.target.matches('.card button')){
+		const id = e.target.getAttribute('data-sport-id');
+		showSportById(id);
+	}
+	if(e.target.matches('button')){
+		// log all button clicks
+		const btn = e.target;
+		logAction('click','button_click',{text:btn.textContent});
+	}
+});
+
+// log link clicks
+document.querySelectorAll('nav a').forEach(a => {
+	a.addEventListener('click', () => logAction('nav','link_click',{text:a.textContent}));
+});
+
+// initial load
+async function init(){
+	await loadSports();
+	await loadPlayers();
+	await loadTeams();
+	// populate sport dropdown with current sports
+	const res = await fetch(API_BASE + '/sports');
+	const sports = await res.json();
+	const select = document.getElementById('sport');
+	select.innerHTML='';
+	sports.forEach(s=>{
+		const opt = document.createElement('option');
+		opt.value = s.name;
+		opt.textContent = s.name;
+		select.appendChild(opt);
+	});
+}
+
+init().catch(err=>console.error(err));
+
+// admin add sport form
+document.getElementById('addSportForm').addEventListener('submit', async function(e){
+	e.preventDefault();
+	const name = document.getElementById('sportName').value;
+	const description = document.getElementById('sportDesc').value;
+	const file = document.getElementById('sportImage').files[0];
+	let image_url = null;
+	if(file){
+		const fd = new FormData();
+		fd.append('image', file);
+		const up = await fetch(API_BASE + '/upload', {method:'POST', body: fd});
+		const j = await up.json();
+		image_url = j.url;
+	}
+	await fetch(API_BASE + '/sports', {method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({name, description, image_url})});
+	document.getElementById('addSportForm').reset();
+	await loadSports();
+	logAction('admin','add_sport',{name});
+});
+
+// load uploads list into select and wire choice toggles
+async function loadUploads(){
+	const res = await fetch(API_BASE + '/uploads');
+	const files = await res.json();
+	const sel = document.getElementById('existingUploads');
+	sel.innerHTML = '';
+	files.forEach(f=>{
+		const opt = document.createElement('option');
+		opt.value = f.url;
+		opt.textContent = f.name;
+		sel.appendChild(opt);
+	});
+}
+
+document.querySelectorAll('input[name="imageChoice"]').forEach(r => r.addEventListener('change', e => {
+	const choice = document.querySelector('input[name="imageChoice"]:checked').value;
+	document.getElementById('existingUploads').style.display = choice === 'existing' ? 'block' : 'none';
+	document.getElementById('sportImage').style.display = choice === 'upload' ? 'block' : 'none';
+}));
+
+// enhanced addSport submit: use selected existing URL when chosen
+document.getElementById('addSportForm').addEventListener('submit', async function(e){
+	e.preventDefault();
+	const name = document.getElementById('sportName').value;
+	const description = document.getElementById('sportDesc').value;
+	const choice = document.querySelector('input[name="imageChoice"]:checked').value;
+	let image_url = null;
+	if(choice === 'upload'){
+		const file = document.getElementById('sportImage').files[0];
+		if(file){
+			const fd = new FormData(); fd.append('image', file);
+			const up = await fetch(API_BASE + '/upload', {method:'POST', body: fd});
+			const j = await up.json(); image_url = j.url;
+		}
+	}else{
+		image_url = document.getElementById('existingUploads').value || null;
+	}
+	await fetch(API_BASE + '/sports', {method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({name, description, image_url})});
+	document.getElementById('addSportForm').reset();
+	await loadSports();
+	await loadUploads();
+	document.getElementById('addSportMsg').textContent = 'Sport added';
+	setTimeout(()=>document.getElementById('addSportMsg').textContent='',2000);
+});
+
+// call loadUploads initially
+loadUploads().catch(()=>{});
+
+</script>
+
+</body>
+</html>
